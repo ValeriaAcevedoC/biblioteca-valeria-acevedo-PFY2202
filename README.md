@@ -93,7 +93,10 @@ La aplicación utiliza Mock Service Worker (MSW) para simular servicios de backe
 | Jest | Pruebas unitarias y de integración |
 | React Testing Library | Pruebas de componentes |
 | Cypress | Pruebas End-to-End |
+| Istanbul | Instrumentación y recopilación de cobertura E2E |
+| NYC | Generación de reportes de cobertura E2E |
 | ESLint | Validación de calidad del código |
+| start-server-and-test | Automatización de ejecución de pruebas E2E |
 | Git y GitHub | Control de versiones |
 | GitHub Pages | Publicación de la aplicación |
 
@@ -157,6 +160,23 @@ biblioteca-valeria-acevedo-PFY2202/
 - **cypress:** pruebas automatizadas de extremo a extremo.
 - **evidencias:** capturas del funcionamiento y validación del proyecto.
 
+## Navegación mediante React Router
+
+La aplicación implementa rutas estáticas, dinámicas y una ruta comodín para gestionar direcciones no encontradas.
+
+| Ruta | Descripción |
+|---|---|
+| `/` | Página de inicio |
+| `/libros` | Catálogo de libros |
+| `/libros/:id` | Detalle individual de un libro |
+| `/usuarios` | Listado de usuarios |
+| `/usuarios/:id` | Detalle individual de un usuario |
+| `*` | Página personalizada de error 404 |
+
+Se utiliza `HashRouter` para permitir la navegación en GitHub Pages sin requerir configuraciones adicionales de un servidor de aplicaciones.
+
+Las importaciones de navegación se realizan desde el paquete `react-router`.
+
 ## Consumo de servicios
 
 ### API REST
@@ -169,6 +189,7 @@ La aplicación utiliza servicios REST simulados para obtener información relaci
 | GET | `/api/libros` | Obtener catálogo de libros |
 | GET | `/api/libros?genero=fantasia` | Filtrar libros por género |
 | GET | `/api/libros/:id` | Obtener detalle de un libro |
+| GET | `/api/estadisticas` | Obtener estadísticas generales del servicio simulado |
 
 ### API GraphQL
 
@@ -182,8 +203,8 @@ POST /api/graphql
 
 Operaciones implementadas:
 
-- `ObtenerUsuarios`: consulta el listado de usuarios y sus préstamos.
-- `ObtenerUsuario`: consulta un usuario específico mediante su identificador.
+- `ObtenerUsuarios`: consulta el listado de usuarios y sus indicadores de préstamos.
+- `ObtenerUsuario`: consulta un usuario específico mediante su identificador, incluyendo los libros asociados a sus préstamos.
 
 La integración permite representar relaciones entre usuarios, préstamos y libros.
 
@@ -199,6 +220,13 @@ Esto permite:
 - Comprobar estados de carga.
 - Validar mecanismos de recuperación.
 - Ejecutar pruebas sin depender de servicios externos.
+- Compartir manejadores entre el navegador y las pruebas de integración.
+
+La inicialización de MSW se realiza antes del renderizado de la aplicación y utiliza una importación dinámica.
+
+Su activación puede configurarse mediante la variable `VITE_ENABLE_MSW`.
+
+MSW permanece habilitado en la aplicación publicada para permitir su funcionamiento sin un servidor backend externo.
 
 ## Gestión del estado global
 
@@ -206,19 +234,23 @@ Se utiliza Redux Toolkit para centralizar el estado compartido de la biblioteca.
 
 La organización mediante un store y un slice permite mantener una gestión consistente de la información y separar la lógica de estado de los componentes visuales.
 
+Entre las funcionalidades gestionadas se encuentra la selección del género literario utilizado para filtrar el catálogo.
+
 Los hooks personalizados facilitan el acceso a los datos y la reutilización de la lógica de consulta.
 
 ## Optimización de consultas
 
 El proyecto incorpora mecanismos destinados a mejorar la eficiencia de las solicitudes:
 
-- Caché de consultas.
+- Caché temporal de consultas.
 - Deduplicación de peticiones pendientes.
-- Control y cancelación de solicitudes.
+- Control y soporte de cancelación de solicitudes.
 - Manejo centralizado de errores.
 - Control de tiempos de espera.
 - Recuperación mediante reintentos.
+- Invalidación de caché.
 - Separación de la lógica de comunicación HTTP.
+- Hooks reutilizables para consultar información.
 
 Estas funcionalidades contribuyen a evitar solicitudes innecesarias y mejorar la experiencia del usuario.
 
@@ -230,6 +262,8 @@ La aplicación contempla diferentes escenarios durante el consumo de informació
 - Errores de conexión.
 - Recursos no encontrados.
 - Errores internos del servidor.
+- Tiempo de espera agotado.
+- Respuestas JSON inválidas.
 - Errores asociados a consultas GraphQL.
 - Listados sin información.
 - Libros sin ejemplares disponibles.
@@ -251,6 +285,7 @@ Se consideraron los siguientes aspectos:
 - Adaptación de filtros y botones.
 - Visualización de detalles de libros y usuarios.
 - Consistencia de colores, tipografía e iconografía.
+- Indicadores visuales de disponibilidad y estado de préstamos.
 
 ## Instalación y ejecución
 
@@ -307,11 +342,21 @@ Se utilizan Jest y React Testing Library para comprobar:
 - Manejo de errores.
 - Caché y deduplicación de consultas.
 - Integración entre componentes y servicios.
+- Respuestas simuladas mediante MSW.
+- Estados de carga, error y recuperación.
+
+Las pruebas se encuentran organizadas por responsabilidades y reutilizan funciones auxiliares de configuración y renderizado.
 
 Para ejecutar las pruebas:
 
 ```bash
 npm test
+```
+
+Para ejecutar las pruebas en modo interactivo:
+
+```bash
+npm run test:watch
 ```
 
 ### Resultados de Jest
@@ -325,13 +370,15 @@ npm test
 
 ![Resultados de Jest](evidencias/24_pruebas_unitarias.png)
 
-## Cobertura de código
+## Cobertura de código con Jest
 
 Para generar el reporte de cobertura:
 
 ```bash
 npm run test:coverage
 ```
+
+El proyecto utiliza el proveedor de cobertura V8 y establece umbrales globales mínimos del 90 % en sentencias, ramas, funciones y líneas.
 
 ### Resultados obtenidos
 
@@ -342,7 +389,11 @@ npm run test:coverage
 | Funciones (Functions) | 94,04 % |
 | Líneas (Lines) | 91,83 % |
 
-Los componentes visuales, hooks personalizados, servicios principales, store y funciones auxiliares alcanzaron una cobertura del 100 % en las categorías mostradas por el reporte.
+La cobertura de código obtenida supera el mínimo del 70 % requerido por la pauta de evaluación final.
+
+Los componentes visuales, hooks personalizados, store y funciones auxiliares alcanzaron una cobertura del 100 % en las categorías mostradas por el reporte.
+
+También se incluye el directorio de mocks dentro de la medición de cobertura.
 
 La cobertura global no alcanza el 100 % debido a segmentos pendientes de algunas páginas, archivos de inicialización y mecanismos de simulación.
 
@@ -362,11 +413,30 @@ coverage/lcov-report/index.html
 
 Se utiliza Cypress para validar los flujos completos de navegación e interacción desde la perspectiva del usuario.
 
+### Escenarios evaluados
+
+- Página de inicio y estadísticas.
+- Navegación entre secciones.
+- Visualización del catálogo.
+- Filtrado por género literario.
+- Detalle de libros disponibles.
+- Detalle de libros sin disponibilidad.
+- Listado de usuarios.
+- Historial de préstamos.
+- Usuarios sin préstamos registrados.
+- Navegación entre libros y usuarios.
+- Recuperación ante errores REST.
+- Recuperación ante errores GraphQL.
+- Rutas inexistentes.
+- Diseño responsive.
+
 ### Ejecución automática
 
 ```bash
 npm run test:e2e
 ```
+
+Este comando utiliza `start-server-and-test` para iniciar automáticamente el servidor de desarrollo, esperar su disponibilidad, ejecutar Cypress y detener el servidor al finalizar.
 
 ### Ejecución interactiva
 
@@ -410,6 +480,109 @@ npx cypress run
 
 ![Resultados de Cypress](evidencias/27_pruebas_e2e.png)
 
+## Cobertura de código con Cypress
+
+Además de la ejecución de pruebas End-to-End, se implementó un mecanismo de medición de cobertura de código independiente del reporte de Jest.
+
+### Herramientas utilizadas
+
+- `vite-plugin-istanbul`: instrumentación del código fuente.
+- `istanbul-lib-coverage`: consolidación de los registros de cobertura.
+- `nyc`: generación de reportes de cobertura.
+- `Cypress`: ejecución de escenarios End-to-End y recopilación de datos desde el navegador.
+
+La instrumentación se activa únicamente cuando Vite se ejecuta en el modo `coverage`.
+
+Esto permite mantener la versión de producción sin instrumentación adicional y conservar los resultados independientes de las pruebas unitarias.
+
+### Ejecución automática con cobertura
+
+```bash
+npm run test:e2e:coverage
+```
+
+Este comando realiza las siguientes operaciones:
+
+1. Inicia el servidor de desarrollo en modo cobertura.
+2. Ejecuta las ocho suites End-to-End.
+3. Recopila los registros de cobertura generados en el navegador.
+4. Consolida los datos obtenidos durante las pruebas.
+5. Finaliza el servidor de desarrollo.
+6. Genera los reportes de cobertura en formato texto y HTML.
+
+### Comandos individuales
+
+Iniciar el servidor con instrumentación:
+
+```bash
+npm run dev:e2e:coverage
+```
+
+Generar el reporte a partir de los registros recopilados:
+
+```bash
+npm run report:e2e
+```
+
+### Resultados de cobertura E2E
+
+| Indicador | Cobertura |
+|---|---:|
+| Sentencias (Statements) | 88,69 % |
+| Ramas (Branches) | 74,19 % |
+| Funciones (Functions) | 92,96 % |
+| Líneas (Lines) | 88,62 % |
+
+Los cuatro indicadores del reporte E2E superan el mínimo del 50 % solicitado en la pauta de evaluación final.
+
+![Cobertura de pruebas E2E](evidencias/30_cobertura_e2e.png)
+
+### Reporte HTML de cobertura E2E
+
+El reporte detallado se genera en:
+
+```text
+coverage-e2e/index.html
+```
+
+Este reporte permite consultar los porcentajes de cobertura por directorios y archivos.
+
+![Reporte HTML de cobertura E2E](evidencias/31_reporte_html_cobertura_e2e.png)
+
+### Separación de reportes
+
+| Herramienta | Directorio |
+|---|---|
+| Jest | `coverage/` |
+| Cypress | `coverage-e2e/` |
+| Registros temporales E2E | `.nyc_output-e2e/` |
+
+Los registros temporales de Cypress se reinician al iniciar una nueva ejecución automatizada.
+
+Los directorios generados se encuentran excluidos del control de versiones mediante `.gitignore`, evitando incorporar archivos temporales innecesarios al repositorio.
+
+Los resultados de Jest y Cypress se generan mediante mecanismos diferentes. Jest utiliza V8 y Cypress recopila la cobertura del código instrumentado y registrado en el navegador mediante Istanbul.
+
+Por lo tanto, sus porcentajes se presentan de forma independiente, sin sumarlos ni promediarlos. El reporte E2E no necesariamente representa archivos que no se cargaron en el navegador ni expresiones que no quedaron reflejadas en la instrumentación.
+
+## Comparación de resultados de cobertura
+
+| Indicador | Jest | Cypress |
+|---|---:|---:|
+| Sentencias | 91,83 % | 88,69 % |
+| Ramas | 94,07 % | 74,19 % |
+| Funciones | 94,04 % | 92,96 % |
+| Líneas | 91,83 % | 88,62 % |
+
+### Comparación con la pauta de evaluación
+
+| Criterio | Mínimo requerido | Cobertura de líneas obtenida |
+|---|---:|---:|
+| Pruebas unitarias e integración | Superior al 70 % | 91,83 % |
+| Pruebas End-to-End | Superior al 50 % | 88,62 % |
+
+Los porcentajes reportados por ambas herramientas superan los mínimos establecidos para la Evaluación Final Transversal.
+
 ## Resumen general de pruebas
 
 | Tipo de prueba | Aprobadas | Fallidas |
@@ -418,7 +591,7 @@ npx cypress run
 | End-to-End | 111 | 0 |
 | **Total** | **532** | **0** |
 
-Los resultados evidencian una aprobación del 100 % de las pruebas automatizadas ejecutadas.
+Los resultados evidencian una aprobación del 100 % de las pruebas automatizadas documentadas.
 
 ## Calidad del código
 
@@ -427,6 +600,18 @@ Se utiliza ESLint para identificar problemas de sintaxis, estilo y buenas práct
 ```bash
 npm run lint
 ```
+
+La configuración incorpora reglas adicionales destinadas a controlar:
+
+- Complejidad ciclomática.
+- Cantidad de líneas por archivo.
+- Cantidad de líneas por función.
+- Profundidad de bloques.
+- Cantidad de parámetros.
+- Comparaciones estrictas.
+- Variables sin utilizar.
+- Uso de declaraciones modernas de JavaScript.
+- Configuración específica para archivos de pruebas y Cypress.
 
 La validación final se ejecutó sin errores reportados.
 
@@ -442,7 +627,15 @@ npm run build
 
 La compilación genera los archivos estáticos en la carpeta `dist/`.
 
-La compilación se completó correctamente. Vite informó una advertencia relacionada con el tamaño de uno de los archivos JavaScript generados, sin impedir la construcción ni la publicación de la aplicación.
+La compilación final se completó correctamente mediante Vite 8.4.4.
+
+Vite informó una advertencia relacionada con el tamaño del archivo JavaScript correspondiente a MSW, de aproximadamente 625,91 kB antes de compresión gzip.
+
+Esta advertencia no impide la construcción ni la publicación de la aplicación.
+
+MSW utiliza una importación dinámica y se encuentra separado del archivo principal de la aplicación. Su permanencia en la versión publicada permite ofrecer un funcionamiento independiente de servicios backend externos.
+
+La instrumentación de cobertura E2E no se activa durante la compilación normal de producción.
 
 ![Compilación de producción](evidencias/28_compilacion_produccion.png)
 
@@ -462,7 +655,9 @@ La aplicación se encuentra publicada mediante GitHub Pages.
 - Navegación mediante rutas hash.
 - HTTPS habilitado.
 
-La configuración de Vite incorpora la ruta base correspondiente al repositorio.
+La configuración de Vite incorpora la ruta base correspondiente al repositorio para la compilación de producción y su vista previa.
+
+El servidor de desarrollo utiliza la ruta raíz local.
 
 Para actualizar la publicación:
 
@@ -475,6 +670,28 @@ Este comando ejecuta automáticamente la compilación y publica los archivos gen
 **Aplicación disponible en:**
 
 https://valeriaacevedoc.github.io/biblioteca-valeria-acevedo-PFY2202/
+
+## Comandos disponibles
+
+| Comando | Descripción |
+|---|---|
+| `npm ci` | Instalar dependencias del proyecto |
+| `npm run dev` | Iniciar servidor de desarrollo |
+| `npm run build` | Compilar para producción |
+| `npm run preview` | Visualizar compilación de producción |
+| `npm run lint` | Validar calidad del código |
+| `npm test` | Ejecutar pruebas Jest |
+| `npm run test:watch` | Ejecutar Jest en modo interactivo |
+| `npm run test:coverage` | Generar cobertura mediante Jest |
+| `npm run dev:e2e` | Iniciar servidor para pruebas E2E |
+| `npm run cypress:open` | Abrir interfaz de Cypress |
+| `npm run cypress:run` | Ejecutar Cypress |
+| `npm run test:e2e` | Ejecutar pruebas E2E automáticamente |
+| `npm run test:e2e:open` | Ejecutar Cypress en modo interactivo |
+| `npm run dev:e2e:coverage` | Iniciar servidor instrumentado |
+| `npm run test:e2e:coverage` | Ejecutar pruebas E2E con cobertura |
+| `npm run report:e2e` | Generar reporte de cobertura E2E |
+| `npm run deploy` | Publicar aplicación en GitHub Pages |
 
 ## Evidencias del proyecto
 
@@ -564,7 +781,7 @@ Visualización móvil del detalle de un libro y sus préstamos.
 
 ### 15. Detalle de usuario responsive
 
-Adaptación móvil del perfil e historial de préstamos.
+Adaptación móvil del perfil e historial de préstamos del lector.
 
 ![Detalle de usuario responsive](evidencias/15_detalle_usuario_responsive.png)
 
@@ -618,31 +835,31 @@ Respuesta estructurada con usuarios, préstamos y libros relacionados.
 
 ### 24. Pruebas unitarias y de integración
 
-Ejecución exitosa de las 421 pruebas mediante Jest.
+Ejecución exitosa de las 421 pruebas mediante Jest, distribuidas en 54 suites.
 
 ![Pruebas Jest](evidencias/24_pruebas_unitarias.png)
 
-### 25. Cobertura de código
+### 25. Cobertura de código Jest
 
-Resultados generales de cobertura obtenidos mediante Jest.
+Resultados generales de cobertura obtenidos mediante Jest, alcanzando un 91,83 % de líneas cubiertas.
 
-![Cobertura](evidencias/25_cobertura_codigo.png)
+![Cobertura Jest](evidencias/25_cobertura_codigo.png)
 
-### 26. Reporte HTML de cobertura
+### 26. Reporte HTML de cobertura Jest
 
 Visualización detallada de la cobertura por directorios.
 
-![Reporte HTML](evidencias/26_reporte_html_cobertura.png)
+![Reporte HTML Jest](evidencias/26_reporte_html_cobertura.png)
 
 ### 27. Pruebas End-to-End
 
-Ejecución exitosa de las 111 pruebas mediante Cypress.
+Ejecución exitosa de las 111 pruebas mediante Cypress, distribuidas en ocho archivos de pruebas.
 
 ![Pruebas E2E](evidencias/27_pruebas_e2e.png)
 
 ### 28. Compilación de producción
 
-Generación exitosa de los archivos de producción mediante Vite.
+Generación exitosa de los archivos de producción mediante Vite 8.4.4.
 
 ![Build de producción](evidencias/28_compilacion_produccion.png)
 
@@ -652,11 +869,48 @@ Comprobación de la calidad del código sin errores reportados.
 
 ![ESLint](evidencias/29_validacion_eslint.png)
 
+### 30. Cobertura de pruebas End-to-End
+
+Resultados generales de cobertura obtenidos durante la ejecución de las pruebas Cypress mediante Istanbul y NYC.
+
+Se alcanzó un 88,69 % de sentencias, 74,19 % de ramas, 92,96 % de funciones y 88,62 % de líneas en el reporte E2E.
+
+![Cobertura E2E](evidencias/30_cobertura_e2e.png)
+
+### 31. Reporte HTML de cobertura End-to-End
+
+Visualización del reporte HTML de cobertura generado mediante NYC, permitiendo identificar los porcentajes obtenidos por directorios y archivos instrumentados.
+
+![Reporte HTML cobertura E2E](evidencias/31_reporte_html_cobertura_e2e.png)
+
+## Mejoras incorporadas a partir de la retroalimentación docente
+
+Durante el desarrollo de esta evaluación se consideraron las oportunidades de mejora identificadas en las actividades anteriores de la asignatura.
+
+| Observación docente | Mejora incorporada |
+|---|---|
+| Unificar importaciones de navegación | Uso de `react-router` en componentes, páginas y pruebas |
+| Separar componentes con demasiado JSX | Extracción de cabeceras, listados, tarjetas y resúmenes |
+| Dividir la lógica de las solicitudes HTTP | Separación de URL, timeout, validación HTTP, procesamiento JSON y normalización de errores |
+| Organizar las pruebas por flujo | Pruebas unitarias y de integración separadas por responsabilidad y helpers compartidos |
+| Incluir los mocks en la cobertura | Incorporación de `src/mocks` en la medición de Jest y pruebas de manejadores |
+| Automatizar las pruebas E2E | Incorporación de `start-server-and-test` |
+| Cargar MSW de forma diferida | Importación dinámica y activación configurable de MSW |
+| Mejorar las reglas de linting | Incorporación de reglas de complejidad, extensión de archivos y tamaño de funciones |
+| Mantener escenarios E2E independientes | Configuración de aislamiento entre pruebas |
+| Definir umbrales mínimos de cobertura | Configuración de umbrales globales del 90 % para Jest |
+| Medir la cobertura de los escenarios E2E | Implementación de Istanbul y NYC con reportes independientes |
+
+La carga diferida de MSW permitió separar su archivo del código principal, aunque permanece una advertencia por el tamaño de su chunk.
+
+Los umbrales de cobertura se encuentran definidos globalmente, manteniéndose como posible mejora futura la incorporación de umbrales específicos por directorio.
+
 ## Buenas prácticas aplicadas
 
 Durante el desarrollo se consideraron las siguientes buenas prácticas:
 
 - Separación de responsabilidades.
+- Principio de responsabilidad única.
 - Componentes reutilizables.
 - Hooks personalizados.
 - Organización modular del código.
@@ -664,12 +918,18 @@ Durante el desarrollo se consideraron las siguientes buenas prácticas:
 - Consumo de servicios REST y GraphQL.
 - Manejo centralizado de errores.
 - Optimización de solicitudes.
+- Caché temporal e invalidación.
+- Deduplicación de consultas.
 - Diseño responsive.
-- Pruebas automatizadas.
+- Indicadores accesibles de carga y error.
+- Pruebas unitarias y de integración.
+- Pruebas End-to-End automatizadas.
+- Medición independiente de cobertura.
 - Validación estática del código.
 - Control de versiones mediante Git.
 - Documentación técnica.
 - Publicación de la aplicación.
+- Exclusión de dependencias y archivos generados del repositorio.
 
 ## Conclusión
 
@@ -677,9 +937,17 @@ El desarrollo de Lecturas para Todos permitió integrar los conocimientos adquir
 
 La implementación de servicios REST y GraphQL simulados, junto con Redux Toolkit, React Router y los mecanismos de optimización de consultas, permitió desarrollar una solución organizada y mantenible.
 
-La incorporación de 421 pruebas unitarias y de integración, junto con 111 pruebas End-to-End, permitió validar diferentes funcionalidades y escenarios de error, alcanzando un total de 532 pruebas aprobadas y una cobertura global de líneas del 91,83 %.
+La separación de componentes, servicios, hooks y utilidades permitió mejorar la legibilidad del código y facilitar su mantenimiento y validación mediante pruebas automatizadas.
 
-Finalmente, la compilación de producción y la publicación mediante GitHub Pages permiten disponer de una versión accesible de la aplicación, complementada con documentación técnica y 29 evidencias de funcionamiento.
+La incorporación de 421 pruebas unitarias y de integración, distribuidas en 54 suites, permitió obtener una cobertura global de líneas del 91,83 % mediante Jest.
+
+Adicionalmente, las 111 pruebas End-to-End, distribuidas en ocho archivos de Cypress, permitieron validar los principales flujos de navegación, interacción, recuperación de errores y adaptación responsive de la aplicación, obteniendo un 88,62 % de cobertura de líneas en el reporte E2E generado mediante Istanbul y NYC.
+
+En total, se documentaron 532 pruebas automatizadas aprobadas, sin pruebas fallidas, superando los porcentajes mínimos de cobertura establecidos en la pauta de evaluación final.
+
+Asimismo, se incorporaron las mejoras identificadas en la retroalimentación docente de actividades anteriores, fortaleciendo la separación de responsabilidades, organización de pruebas, automatización y calidad del código.
+
+Finalmente, la compilación de producción y la publicación mediante GitHub Pages permiten disponer de una versión accesible de la aplicación, complementada con documentación técnica y 31 evidencias de funcionamiento y validación.
 
 ---
 

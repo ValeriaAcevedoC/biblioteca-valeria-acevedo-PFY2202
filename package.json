@@ -17,7 +17,10 @@
     "test:e2e": "start-server-and-test dev:e2e http://127.0.0.1:5173 cypress:run",
     "test:e2e:open": "start-server-and-test dev:e2e http://127.0.0.1:5173 cypress:open",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "dev:e2e:coverage": "vite --host 127.0.0.1 --port 5173 --strictPort --mode coverage",
+    "report:e2e": "nyc report --temp-dir .nyc_output-e2e --report-dir coverage-e2e --reporter=text --reporter=html",
+    "test:e2e:coverage": "start-server-and-test dev:e2e:coverage http://127.0.0.1:5173 cypress:run && npm run report:e2e"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
@@ -48,12 +51,15 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "gh-pages": "^6.3.0",
     "globals": "^17.15.0",
+    "istanbul-lib-coverage": "^3.2.2",
     "jest": "30.4.1",
     "jest-environment-jsdom": "30.4.1",
     "msw": "2.15.0",
+    "nyc": "^18.0.0",
     "start-server-and-test": "^3.0.13",
     "undici": "^8.14.1",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "vite-plugin-istanbul": "^9.0.1"
   },
   "msw": {
     "workerDirectory": [

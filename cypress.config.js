@@ -1,4 +1,8 @@
 import { defineConfig } from 'cypress'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import istanbulCoverage from 'istanbul-lib-coverage'
+
+const { createCoverageMap } = istanbulCoverage
 
 export default defineConfig({
   video: false,
@@ -21,5 +25,39 @@ export default defineConfig({
     specPattern: 'cypress/e2e/**/*.cy.js',
     supportFile: 'cypress/support/e2e.js',
     testIsolation: true,
+
+    setupNodeEvents(on, config) {
+      let cobertura = createCoverageMap({})
+
+      on('before:run', () => {
+        cobertura = createCoverageMap({})
+
+        rmSync('.nyc_output-e2e', {
+          recursive: true,
+          force: true,
+        })
+      })
+
+      on('task', {
+        guardarCobertura(registros) {
+          registros.forEach((registro) => {
+            cobertura.merge(registro)
+          })
+
+          mkdirSync('.nyc_output-e2e', {
+            recursive: true,
+          })
+
+          writeFileSync(
+            '.nyc_output-e2e/coverage.json',
+            JSON.stringify(cobertura.toJSON()),
+          )
+
+          return null
+        },
+      })
+
+      return config
+    },
   },
 })

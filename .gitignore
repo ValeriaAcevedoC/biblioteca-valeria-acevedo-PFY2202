@@ -32,3 +32,7 @@ cypress/screenshots/
 .env
 .env.*
 !.env.example
+
+# Cobertura E2E
+coverage-e2e/
+.nyc_output-e2e/
