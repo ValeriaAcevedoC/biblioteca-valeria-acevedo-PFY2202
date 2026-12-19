@@ -15,7 +15,9 @@
     "cypress:open": "cypress open",
     "cypress:run": "cypress run",
     "test:e2e": "start-server-and-test dev:e2e http://127.0.0.1:5173 cypress:run",
-    "test:e2e:open": "start-server-and-test dev:e2e http://127.0.0.1:5173 cypress:open"
+    "test:e2e:open": "start-server-and-test dev:e2e http://127.0.0.1:5173 cypress:open",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
@@ -44,6 +46,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "gh-pages": "^6.3.0",
     "globals": "^17.15.0",
     "jest": "30.4.1",
     "jest-environment-jsdom": "30.4.1",
