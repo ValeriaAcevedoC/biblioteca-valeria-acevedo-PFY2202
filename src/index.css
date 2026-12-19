@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-biblioteca-oscuro: #203f35;
+  --color-biblioteca-verde: #315d49;
+  --color-biblioteca-crema: #f5f1e8;
+  --color-biblioteca-dorado: #c6a46c;
+  --color-biblioteca-texto: #26332d;
+}
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #26332d;
+  background-color: #f5f1e8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
