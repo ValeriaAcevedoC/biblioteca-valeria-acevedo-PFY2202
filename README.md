@@ -8,172 +8,160 @@
 - **Institución:** Duoc UC
 - **Año:** 2026
 
-## 1. Descripción del proyecto
+## Enlaces del proyecto
 
-Lecturas para Todos es una aplicación web de biblioteca digital que permite consultar un catálogo de libros, explorar diferentes géneros literarios, verificar la disponibilidad de ejemplares y conocer los préstamos asociados a los usuarios de la biblioteca.
+- [Repositorio GitHub](https://github.com/ValeriaAcevedoC/biblioteca-valeria-acevedo-PFY2202)
+- [Aplicación publicada en GitHub Pages](https://valeriaacevedoc.github.io/biblioteca-valeria-acevedo-PFY2202/)
 
-La aplicación integra servicios REST y GraphQL simulados mediante Mock Service Worker (MSW), administración del estado global con Redux Toolkit, navegación mediante React Router y una interfaz adaptable a dispositivos móviles.
+## Descripción
 
-El proyecto incorpora mecanismos de manejo de errores, estados de carga, recuperación de consultas y pruebas automatizadas para garantizar la calidad y estabilidad de sus funcionalidades.
+Lecturas para Todos es una aplicación web de biblioteca digital que permite consultar un catálogo de libros, explorar diferentes géneros literarios, verificar la disponibilidad de ejemplares y conocer los préstamos asociados a los usuarios registrados.
 
-## 2. Objetivos
+El proyecto integra los conocimientos adquiridos durante la asignatura Desarrollo Frontend II, incorporando componentes reutilizables, navegación dinámica, gestión de estado global, consumo de servicios REST y GraphQL, manejo de errores, diseño responsive y pruebas automatizadas.
 
-- Desarrollar una aplicación frontend modular y reutilizable.
-- Integrar servicios REST y GraphQL.
-- Administrar el estado global mediante Redux Toolkit.
-- Implementar navegación entre diferentes vistas.
-- Gestionar estados de carga, errores y ausencia de información.
-- Implementar mecanismos de recuperación ante errores.
-- Garantizar una experiencia de usuario adaptable a diferentes dispositivos.
-- Validar las funcionalidades mediante pruebas unitarias, de integración y E2E.
+La aplicación utiliza Mock Service Worker (MSW) para simular servicios de backend, permitiendo su funcionamiento sin depender de un servidor externo.
 
-## 3. Tecnologías utilizadas
+## Funcionalidades principales
+
+### Página de inicio
+
+- Presentación de la biblioteca digital.
+- Acceso directo al catálogo y listado de usuarios.
+- Visualización de estadísticas generales.
+- Cantidad de libros, usuarios, ejemplares disponibles y préstamos activos.
+
+### Catálogo de libros
+
+- Visualización de 24 libros.
+- Filtrado por género literario.
+- Categorías de fantasía, romance, misterio y ciencia ficción.
+- Información de título, autor e ISBN.
+- Visualización de ejemplares totales, prestados y disponibles.
+- Indicadores visuales de disponibilidad.
+- Navegación hacia el detalle de cada libro.
+
+### Detalle de libros
+
+- Información individual de cada libro.
+- Consulta de disponibilidad de ejemplares.
+- Identificación de usuarios con préstamos activos.
+- Visualización de fechas de préstamo y devolución.
+- Manejo de libros sin disponibilidad.
+- Manejo de libros sin préstamos activos.
+
+### Usuarios de la biblioteca
+
+- Visualización de ocho usuarios registrados.
+- Información de nombre y correo electrónico.
+- Cantidad de préstamos activos y devueltos.
+- Navegación hacia el perfil individual de cada usuario.
+
+### Detalle de usuarios
+
+- Información del perfil del lector.
+- Resumen de préstamos totales, activos y devueltos.
+- Historial de préstamos.
+- Identificación visual del estado de cada préstamo.
+- Navegación hacia el detalle de los libros asociados.
+- Manejo de usuarios sin préstamos registrados.
+
+### Navegación y diseño
+
+- Navegación mediante React Router.
+- Rutas dinámicas para libros y usuarios.
+- Identificación de la sección activa.
+- Página personalizada de error 404.
+- Diseño adaptable a dispositivos móviles y computadores.
+- Componentes reutilizables.
+- Identidad visual consistente.
+
+## Tecnologías utilizadas
 
 | Tecnología | Propósito |
 |---|---|
-| React | Desarrollo de interfaces de usuario |
+| React | Desarrollo de interfaces y componentes |
 | Vite | Entorno de desarrollo y compilación |
 | JavaScript | Lógica de la aplicación |
-| React Router | Navegación entre vistas |
-| Redux Toolkit | Administración del estado global |
-| REST | Consulta de libros, géneros y estadísticas |
+| Tailwind CSS | Estilos y diseño responsive |
+| React Router | Navegación y rutas dinámicas |
+| Redux Toolkit | Gestión del estado global |
+| React Redux | Integración de Redux con React |
+| REST | Consulta de libros y géneros |
 | GraphQL | Consulta de usuarios y préstamos |
-| MSW | Simulación de servicios y respuestas HTTP |
-| Jest | Ejecución de pruebas automatizadas |
+| Mock Service Worker | Simulación de servicios backend |
+| Lucide React | Iconografía |
+| Jest | Pruebas unitarias y de integración |
 | React Testing Library | Pruebas de componentes |
-| Cypress | Pruebas de extremo a extremo |
+| Cypress | Pruebas End-to-End |
 | ESLint | Validación de calidad del código |
 | Git y GitHub | Control de versiones |
+| GitHub Pages | Publicación de la aplicación |
 
-## 4. Funcionalidades implementadas
+## Arquitectura del proyecto
 
-### 4.1. Página de inicio
-
-La página principal presenta la biblioteca digital y permite acceder al catálogo de libros y al listado de usuarios.
-
-Además, muestra estadísticas obtenidas desde los servicios simulados:
-
-- 24 libros en el catálogo.
-- 8 usuarios registrados.
-- 84 ejemplares disponibles.
-- 10 préstamos activos.
-
-### 4.2. Catálogo de libros
-
-Permite consultar la colección de libros y visualizar:
-
-- Título.
-- Autor.
-- ISBN.
-- Género literario.
-- Cantidad total de ejemplares.
-- Ejemplares prestados.
-- Ejemplares disponibles.
-- Estado de disponibilidad.
-
-También incorpora filtros por género literario:
-
-- Todos.
-- Fantasía.
-- Romance.
-- Misterio.
-- Ciencia ficción.
-
-### 4.3. Detalle de libro
-
-Presenta información específica del libro seleccionado, incluyendo su disponibilidad y los usuarios que mantienen préstamos activos.
-
-La interfaz contempla libros con ejemplares disponibles, libros sin disponibilidad y libros sin préstamos activos.
-
-### 4.4. Listado de usuarios
-
-Permite visualizar los usuarios registrados en la biblioteca mediante tarjetas que presentan:
-
-- Nombre.
-- Correo electrónico.
-- Cantidad de préstamos activos.
-- Cantidad de préstamos devueltos.
-- Acceso al historial de préstamos.
-
-### 4.5. Detalle de usuario
-
-Presenta el perfil del lector y su historial de préstamos, diferenciando los préstamos activos de los devueltos.
-
-Incluye fechas de préstamo y devolución, información de los libros asociados y navegación hacia el detalle de cada libro.
-
-También contempla usuarios sin préstamos registrados.
-
-### 4.6. Navegación
-
-La aplicación utiliza React Router con HashRouter para facilitar la navegación y permitir su publicación en GitHub Pages.
-
-Incluye una página personalizada de error 404 para rutas inexistentes.
-
-### 4.7. Diseño responsive
-
-La interfaz se adapta a diferentes tamaños de pantalla mediante una distribución flexible de sus componentes.
-
-Se verificó su funcionamiento tanto en escritorio como en dispositivos móviles, incluyendo:
-
-- Página de inicio.
-- Catálogo de libros.
-- Listado de usuarios.
-- Detalle de libro.
-- Detalle de usuario.
-
-## 5. Arquitectura del proyecto
-
-La aplicación utiliza una arquitectura modular que separa la presentación, la lógica de negocio, la administración del estado y la comunicación con los servicios.
+La aplicación utiliza una estructura modular que separa las responsabilidades de presentación, navegación, gestión de estado, comunicación con servicios y pruebas.
 
 ```text
-src/
-├── components/
-│   ├── inicio/
-│   ├── libros/
-│   └── usuarios/
-├── hooks/
-├── mocks/
-│   ├── data/
-│   └── handlers/
-├── pages/
-├── services/
-│   └── http/
-├── store/
-├── tests/
-│   ├── unitarias/
-│   └── integracion/
-├── utils/
-├── App.jsx
-├── main.jsx
-└── index.css
-
-cypress/
-evidencias/
-public/
+biblioteca-valeria-acevedo-PFY2202/
+├── cypress/
+│   ├── e2e/
+│   └── support/
+├── evidencias/
+├── public/
+│   └── mockServiceWorker.js
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── inicio/
+│   │   ├── libros/
+│   │   └── usuarios/
+│   ├── hooks/
+│   ├── mocks/
+│   │   ├── data/
+│   │   └── handlers/
+│   ├── pages/
+│   ├── services/
+│   │   └── http/
+│   ├── store/
+│   ├── tests/
+│   │   ├── helpers/
+│   │   ├── integracion/
+│   │   ├── mocks/
+│   │   └── unitarias/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── babel.config.cjs
+├── cypress.config.js
+├── eslint.config.js
+├── jest.config.cjs
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
 ```
 
-### Responsabilidades de las capas
+### Separación de responsabilidades
 
-| Capa | Responsabilidad |
-|---|---|
-| Components | Componentes visuales reutilizables |
-| Pages | Vistas principales de la aplicación |
-| Hooks | Encapsulación de lógica y consultas |
-| Services | Comunicación con REST y GraphQL |
-| Store | Administración del estado global |
-| Mocks | Simulación de servicios y datos |
-| Utils | Funciones auxiliares y lógica reutilizable |
-| Tests | Validación unitaria y de integración |
-| Cypress | Validación de flujos completos |
-| Evidencias | Registro visual del funcionamiento |
+- **components:** componentes visuales reutilizables.
+- **pages:** vistas principales de la aplicación.
+- **hooks:** lógica reutilizable y gestión de consultas.
+- **services:** comunicación con servicios REST y GraphQL.
+- **services/http:** procesamiento de peticiones y errores HTTP.
+- **store:** gestión centralizada del estado mediante Redux Toolkit.
+- **mocks:** datos simulados y controladores de MSW.
+- **utils:** funciones auxiliares y optimización de consultas.
+- **tests:** pruebas unitarias y de integración.
+- **cypress:** pruebas automatizadas de extremo a extremo.
+- **evidencias:** capturas del funcionamiento y validación del proyecto.
 
-Esta separación favorece la mantenibilidad, reutilización, escalabilidad y facilidad de prueba del código.
+## Consumo de servicios
 
-## 6. Integración de servicios
+### API REST
 
-### 6.1. API REST
-
-Los servicios REST permiten obtener información relacionada con los libros, géneros y estadísticas de la biblioteca.
+La aplicación utiliza servicios REST simulados para obtener información relacionada con el catálogo.
 
 | Método | Endpoint | Descripción |
 |---|---|---|
@@ -181,99 +169,94 @@ Los servicios REST permiten obtener información relacionada con los libros, gé
 | GET | `/api/libros` | Obtener catálogo de libros |
 | GET | `/api/libros?genero=fantasia` | Filtrar libros por género |
 | GET | `/api/libros/:id` | Obtener detalle de un libro |
-| GET | `/api/estadisticas` | Obtener estadísticas generales |
 
-### 6.2. GraphQL
+### API GraphQL
 
-GraphQL permite consultar información relacionada con los usuarios y sus préstamos.
+Las consultas GraphQL permiten obtener información de los usuarios y sus préstamos relacionados.
 
-**Endpoint:**
+El endpoint utilizado es:
 
 ```text
 POST /api/graphql
 ```
 
-**Operaciones implementadas:**
+Operaciones implementadas:
 
-| Operación | Descripción |
-|---|---|
-| ObtenerUsuarios | Consulta el listado de usuarios |
-| ObtenerUsuario | Consulta el detalle de un usuario y sus préstamos |
+- `ObtenerUsuarios`: consulta el listado de usuarios y sus préstamos.
+- `ObtenerUsuario`: consulta un usuario específico mediante su identificador.
 
-Ejemplo de consulta:
+La integración permite representar relaciones entre usuarios, préstamos y libros.
 
-```graphql
-query ObtenerUsuarios {
-  usuarios {
-    id
-    nombre
-    correo
-    prestamos {
-      id
-      estado
-      fechaPrestamo
-      fechaDevolucion
-      libro {
-        id
-        titulo
-        autor
-      }
-    }
-  }
-}
-```
+### Simulación de servicios con MSW
 
-### 6.3. Simulación mediante MSW
+Mock Service Worker intercepta las solicitudes realizadas por la aplicación y proporciona respuestas simuladas.
 
-Mock Service Worker permite interceptar las solicitudes HTTP y GraphQL para entregar respuestas simuladas sin depender de un servidor backend externo.
+Esto permite:
 
-Se implementaron escenarios de respuestas exitosas, errores de servidor, errores de red, errores GraphQL y recursos inexistentes.
+- Simular respuestas REST y GraphQL.
+- Representar tiempos de espera.
+- Simular errores HTTP.
+- Comprobar estados de carga.
+- Validar mecanismos de recuperación.
+- Ejecutar pruebas sin depender de servicios externos.
 
-## 7. Administración del estado
+## Gestión del estado global
 
-La aplicación utiliza Redux Toolkit para centralizar el estado global de la biblioteca.
+Se utiliza Redux Toolkit para centralizar el estado compartido de la biblioteca.
 
-La configuración se encuentra en:
+La organización mediante un store y un slice permite mantener una gestión consistente de la información y separar la lógica de estado de los componentes visuales.
 
-```text
-src/store/store.js
-src/store/bibliotecaSlice.js
-```
+Los hooks personalizados facilitan el acceso a los datos y la reutilización de la lógica de consulta.
 
-Los hooks personalizados permiten separar la lógica de consulta de los componentes visuales.
+## Optimización de consultas
 
-Entre los hooks implementados se encuentran:
+El proyecto incorpora mecanismos destinados a mejorar la eficiencia de las solicitudes:
 
-- useCatalogo.
-- useConsulta.
-- useDetalleLibro.
-- useDetalleUsuario.
-- useEstadisticas.
-- useUsuarios.
+- Caché de consultas.
+- Deduplicación de peticiones pendientes.
+- Control y cancelación de solicitudes.
+- Manejo centralizado de errores.
+- Control de tiempos de espera.
+- Recuperación mediante reintentos.
+- Separación de la lógica de comunicación HTTP.
 
-## 8. Manejo de errores y optimización
+Estas funcionalidades contribuyen a evitar solicitudes innecesarias y mejorar la experiencia del usuario.
 
-La aplicación incorpora mecanismos orientados a mejorar la estabilidad y experiencia de usuario:
+## Manejo de errores y estados
 
-- Indicadores de carga durante consultas.
-- Mensajes de error comprensibles.
-- Botones para reintentar solicitudes.
-- Manejo de errores HTTP.
-- Manejo de errores GraphQL.
-- Control de solicitudes pendientes.
-- Cancelación de peticiones.
-- Almacenamiento temporal de consultas mediante caché.
-- Prevención de solicitudes duplicadas.
-- Manejo de estados sin información.
-- Normalización de errores.
+La aplicación contempla diferentes escenarios durante el consumo de información:
 
-La simulación controlada de errores permite verificar la recuperación de la aplicación sin depender de fallas reales de un servidor.
+- Estados de carga con indicadores visuales.
+- Errores de conexión.
+- Recursos no encontrados.
+- Errores internos del servidor.
+- Errores asociados a consultas GraphQL.
+- Listados sin información.
+- Libros sin ejemplares disponibles.
+- Libros sin préstamos activos.
+- Usuarios sin préstamos registrados.
+- Rutas inexistentes.
 
-## 9. Instalación y ejecución
+Los mensajes de error incluyen información comprensible y un botón de reintento cuando corresponde.
+
+## Diseño responsive
+
+La interfaz se adapta a diferentes tamaños de pantalla mediante Tailwind CSS.
+
+Se consideraron los siguientes aspectos:
+
+- Distribución adaptable de tarjetas.
+- Navegación accesible desde dispositivos móviles.
+- Reorganización de estadísticas y listados.
+- Adaptación de filtros y botones.
+- Visualización de detalles de libros y usuarios.
+- Consistencia de colores, tipografía e iconografía.
+
+## Instalación y ejecución
 
 ### Requisitos
 
-- Node.js compatible con la versión de Vite utilizada.
+- Node.js compatible con las dependencias del proyecto.
 - npm.
 - Git.
 
@@ -283,7 +266,7 @@ La simulación controlada de errores permite verificar la recuperación de la ap
 git clone https://github.com/ValeriaAcevedoC/biblioteca-valeria-acevedo-PFY2202.git
 ```
 
-### Acceder al proyecto
+### Ingresar a la carpeta
 
 ```bash
 cd biblioteca-valeria-acevedo-PFY2202
@@ -292,38 +275,38 @@ cd biblioteca-valeria-acevedo-PFY2202
 ### Instalar dependencias
 
 ```bash
-npm install
+npm ci
 ```
 
-### Ejecutar en desarrollo
+### Ejecutar la aplicación
 
 ```bash
-npm run dev -- --host 127.0.0.1
+npm run dev
 ```
 
-Abrir en el navegador:
+La aplicación estará disponible normalmente en:
 
 ```text
-http://127.0.0.1:5173/
+http://localhost:5173/
 ```
 
-### Compilar para producción
+## Pruebas automatizadas
 
-```bash
-npm run build
-```
+El proyecto incorpora pruebas unitarias, de integración y End-to-End para validar el comportamiento de la aplicación.
 
-### Visualizar la compilación
+### Pruebas unitarias y de integración
 
-```bash
-npm run preview
-```
+Se utilizan Jest y React Testing Library para comprobar:
 
-## 10. Pruebas automatizadas
-
-### 10.1. Pruebas unitarias y de integración
-
-Se utilizaron Jest y React Testing Library para validar componentes, hooks, servicios, funciones auxiliares y la integración entre las diferentes capas de la aplicación.
+- Renderización de componentes.
+- Hooks personalizados.
+- Gestión del estado global.
+- Funciones auxiliares.
+- Servicios REST y GraphQL.
+- Procesamiento de respuestas HTTP.
+- Manejo de errores.
+- Caché y deduplicación de consultas.
+- Integración entre componentes y servicios.
 
 Para ejecutar las pruebas:
 
@@ -331,18 +314,18 @@ Para ejecutar las pruebas:
 npm test
 ```
 
-Resultados obtenidos:
+### Resultados de Jest
 
 | Indicador | Resultado |
 |---|---:|
-| Suites ejecutadas | 54 |
-| Suites aprobadas | 54 |
-| Pruebas ejecutadas | 421 |
-| Pruebas aprobadas | 421 |
+| Suites aprobadas | 54 de 54 |
+| Pruebas aprobadas | 421 de 421 |
 | Pruebas fallidas | 0 |
 | Porcentaje de aprobación | 100 % |
 
-### 10.2. Cobertura de código
+![Resultados de Jest](evidencias/24_pruebas_unitarias.png)
+
+## Cobertura de código
 
 Para generar el reporte de cobertura:
 
@@ -350,278 +333,353 @@ Para generar el reporte de cobertura:
 npm run test:coverage
 ```
 
-Resultados:
+### Resultados obtenidos
 
-| Métrica | Cobertura |
+| Indicador | Cobertura |
 |---|---:|
-| Sentencias | 91,83 % |
-| Ramas | 94,07 % |
-| Funciones | 94,04 % |
-| Líneas | 91,83 % |
+| Sentencias (Statements) | 91,83 % |
+| Ramas (Branches) | 94,07 % |
+| Funciones (Functions) | 94,04 % |
+| Líneas (Lines) | 91,83 % |
 
-Los componentes visuales, hooks personalizados, servicios principales, almacenamiento global y funciones auxiliares presentan una cobertura de sentencias del 100 %.
+Los componentes visuales, hooks personalizados, servicios principales, store y funciones auxiliares alcanzaron una cobertura del 100 % en las categorías mostradas por el reporte.
 
-El reporte HTML se genera en:
+La cobertura global no alcanza el 100 % debido a segmentos pendientes de algunas páginas, archivos de inicialización y mecanismos de simulación.
+
+![Cobertura de código](evidencias/25_cobertura_codigo.png)
+
+### Reporte HTML
+
+El reporte detallado se genera en:
 
 ```text
 coverage/lcov-report/index.html
 ```
 
-La cobertura global no alcanza el 100 %, principalmente debido a archivos de inicialización, configuración de mocks y algunas páginas y ramas no cubiertas por Jest.
+![Reporte HTML de cobertura](evidencias/26_reporte_html_cobertura.png)
 
-### 10.3. Pruebas de extremo a extremo (E2E)
+## Pruebas End-to-End
 
-Se utilizó Cypress para validar los flujos completos de navegación, consultas, manejo de errores y adaptación responsive.
+Se utiliza Cypress para validar los flujos completos de navegación e interacción desde la perspectiva del usuario.
 
-Para ejecutar las pruebas, primero se debe iniciar el servidor:
+### Ejecución automática
 
 ```bash
-npm run dev -- --host 127.0.0.1
+npm run test:e2e
 ```
 
-En una segunda terminal:
+### Ejecución interactiva
+
+```bash
+npm run test:e2e:open
+```
+
+### Ejecución manual
+
+Con el servidor de desarrollo iniciado mediante:
+
+```bash
+npm run dev:e2e
+```
+
+Ejecutar en una segunda terminal:
 
 ```bash
 npx cypress run
 ```
 
-Resultados obtenidos:
+### Resultados obtenidos
 
-| Archivo | Pruebas aprobadas |
+| Archivo de pruebas | Pruebas aprobadas |
 |---|---:|
-| catalogo.cy.js | 12/12 |
-| detalleLibro.cy.js | 15/15 |
-| detalleUsuario.cy.js | 15/15 |
-| errores.cy.js | 15/15 |
-| inicio.cy.js | 11/11 |
-| navegacion.cy.js | 16/16 |
-| responsive.cy.js | 15/15 |
-| usuarios.cy.js | 12/12 |
-| **Total** | **111/111** |
+| catalogo.cy.js | 12 |
+| detalleLibro.cy.js | 15 |
+| detalleUsuario.cy.js | 15 |
+| errores.cy.js | 15 |
+| inicio.cy.js | 11 |
+| navegacion.cy.js | 16 |
+| responsive.cy.js | 15 |
+| usuarios.cy.js | 12 |
+| **Total** | **111** |
 
-### 10.4. Resumen general de pruebas
+- Archivos de pruebas aprobados: 8 de 8.
+- Pruebas aprobadas: 111 de 111.
+- Pruebas fallidas: 0.
+- Pruebas pendientes: 0.
+- Pruebas omitidas: 0.
+
+![Resultados de Cypress](evidencias/27_pruebas_e2e.png)
+
+## Resumen general de pruebas
 
 | Tipo de prueba | Aprobadas | Fallidas |
 |---|---:|---:|
-| Unitarias e integración | 421 | 0 |
-| Extremo a extremo | 111 | 0 |
+| Unitarias y de integración | 421 | 0 |
+| End-to-End | 111 | 0 |
 | **Total** | **532** | **0** |
 
-Todas las pruebas automatizadas ejecutadas finalizaron correctamente.
+Los resultados evidencian una aprobación del 100 % de las pruebas automatizadas ejecutadas.
 
-## 11. Calidad del código y compilación
+## Calidad del código
 
-La calidad del código se verificó mediante ESLint:
+Se utiliza ESLint para identificar problemas de sintaxis, estilo y buenas prácticas de desarrollo.
 
 ```bash
 npm run lint
 ```
 
-También se realizó una compilación de producción:
+La validación final se ejecutó sin errores reportados.
+
+![Validación ESLint](evidencias/29_validacion_eslint.png)
+
+## Compilación de producción
+
+Para generar la versión de producción:
 
 ```bash
 npm run build
 ```
 
-La compilación finalizó correctamente y generó los archivos de distribución en la carpeta `dist`.
+La compilación genera los archivos estáticos en la carpeta `dist/`.
 
-Vite presentó una advertencia relacionada con el tamaño de un archivo JavaScript superior a 500 kB. Esta advertencia no impidió la compilación y constituye una oportunidad de optimización futura.
+La compilación se completó correctamente. Vite informó una advertencia relacionada con el tamaño de uno de los archivos JavaScript generados, sin impedir la construcción ni la publicación de la aplicación.
 
-## 12. Evidencias del funcionamiento
+![Compilación de producción](evidencias/28_compilacion_produccion.png)
 
-### Evidencia 01 – Página de inicio
+Para visualizar localmente la versión compilada:
+
+```bash
+npm run preview
+```
+
+## Despliegue en GitHub Pages
+
+La aplicación se encuentra publicada mediante GitHub Pages.
+
+- Rama de código fuente: `main`.
+- Rama de publicación: `gh-pages`.
+- Directorio de compilación: `dist`.
+- Navegación mediante rutas hash.
+- HTTPS habilitado.
+
+La configuración de Vite incorpora la ruta base correspondiente al repositorio.
+
+Para actualizar la publicación:
+
+```bash
+npm run deploy
+```
+
+Este comando ejecuta automáticamente la compilación y publica los archivos generados.
+
+**Aplicación disponible en:**
+
+https://valeriaacevedoc.github.io/biblioteca-valeria-acevedo-PFY2202/
+
+## Evidencias del proyecto
+
+### 1. Página de inicio
 
 Presentación de la biblioteca y estadísticas generales.
 
 ![Página de inicio](evidencias/01_inicio.png)
 
-### Evidencia 02 – Catálogo de libros
+### 2. Catálogo de libros
 
-Visualización de la colección de libros y disponibilidad.
+Visualización de los libros disponibles en la biblioteca.
 
 ![Catálogo de libros](evidencias/02_catalogo_libros.png)
 
-### Evidencia 03 – Filtro por género
+### 3. Filtro por género
 
-Filtrado dinámico de libros según el género seleccionado.
+Filtrado dinámico del catálogo por género literario.
 
 ![Filtro por género](evidencias/03_filtro_genero.png)
 
-### Evidencia 04 – Detalle de libro disponible
+### 4. Detalle de libro disponible
 
-Información del libro, disponibilidad y usuarios con préstamos activos.
+Información individual del libro, disponibilidad y préstamos activos.
 
 ![Detalle de libro disponible](evidencias/04_detalle_libro_disponible.png)
 
-### Evidencia 05 – Libro sin disponibilidad
+### 5. Detalle de libro sin disponibilidad
 
-Visualización de un libro con todos sus ejemplares prestados.
+Visualización de un libro cuyos ejemplares se encuentran prestados.
 
 ![Libro sin disponibilidad](evidencias/05_detalle_libro_sin_disponibilidad.png)
 
-### Evidencia 06 – Libro sin préstamos activos
+### 6. Detalle de libro sin préstamos
 
-Manejo del estado vacío cuando ningún usuario tiene prestado el libro.
+Manejo del estado vacío cuando no existen préstamos activos.
 
 ![Libro sin préstamos](evidencias/06_detalle_libro_sin_prestamos.png)
 
-### Evidencia 07 – Listado de usuarios
+### 7. Listado de usuarios
 
-Visualización de los usuarios registrados mediante GraphQL.
+Visualización de usuarios registrados y resumen de sus préstamos.
 
 ![Listado de usuarios](evidencias/07_listado_usuarios.png)
 
-### Evidencia 08 – Usuario con préstamos
+### 8. Detalle de usuario con préstamos
 
-Detalle del usuario e historial de préstamos activos y devueltos.
+Perfil del lector e historial de préstamos activos y devueltos.
 
 ![Usuario con préstamos](evidencias/08_detalle_usuario_con_prestamos.png)
 
-### Evidencia 09 – Usuario sin préstamos
+### 9. Detalle de usuario sin préstamos
 
 Manejo del estado vacío en el historial de préstamos.
 
 ![Usuario sin préstamos](evidencias/09_detalle_usuario_sin_prestamos.png)
 
-### Evidencia 10 – Página no encontrada
+### 10. Página no encontrada
 
 Página personalizada para rutas inexistentes.
 
-![Página no encontrada](evidencias/10_pagina_no_encontrada.png)
+![Página 404](evidencias/10_pagina_no_encontrada.png)
 
-### Evidencia 11 – Inicio responsive
+### 11. Inicio responsive
 
 Adaptación de la página principal a dispositivos móviles.
 
 ![Inicio responsive](evidencias/11_inicio_responsive.png)
 
-### Evidencia 12 – Catálogo responsive
+### 12. Catálogo responsive
 
-Adaptación del catálogo y filtros a dispositivos móviles.
+Adaptación del catálogo y filtros a pantallas pequeñas.
 
 ![Catálogo responsive](evidencias/12_catalogo_responsive.png)
 
-### Evidencia 13 – Usuarios responsive
+### 13. Usuarios responsive
 
-Distribución vertical de las tarjetas de usuarios.
+Adaptación del listado de usuarios a dispositivos móviles.
 
 ![Usuarios responsive](evidencias/13_usuarios_responsive.png)
 
-### Evidencia 14 – Detalle de libro responsive
+### 14. Detalle de libro responsive
 
-Adaptación de la información del libro y sus préstamos.
+Visualización móvil del detalle de un libro y sus préstamos.
 
 ![Detalle de libro responsive](evidencias/14_detalle_libro_responsive.png)
 
-### Evidencia 15 – Detalle de usuario responsive
+### 15. Detalle de usuario responsive
 
-Adaptación del perfil y del historial de préstamos.
+Adaptación móvil del perfil e historial de préstamos.
 
 ![Detalle de usuario responsive](evidencias/15_detalle_usuario_responsive.png)
 
-### Evidencia 16 – Error REST
+### 16. Error REST
 
-Simulación de un error de servidor durante la consulta del catálogo.
+Simulación de un error del servidor durante la consulta del catálogo.
 
 ![Error REST](evidencias/16_error_rest.png)
 
-### Evidencia 17 – Recuperación de error REST
+### 17. Recuperación de error REST
 
-Recuperación de la información mediante el mecanismo de reintento.
+Restablecimiento de la consulta y visualización del catálogo.
 
 ![Recuperación REST](evidencias/17_recuperacion_error_rest.png)
 
-### Evidencia 18 – Error GraphQL
+### 18. Error GraphQL
 
-Visualización del mensaje de error durante una consulta de usuarios.
+Simulación de un error durante la consulta de usuarios.
 
 ![Error GraphQL](evidencias/18_error_graphql.png)
 
-### Evidencia 19 – Recuperación de error GraphQL
+### 19. Recuperación de error GraphQL
 
-Restablecimiento de la consulta y visualización del listado de usuarios.
+Restablecimiento de la consulta y visualización de usuarios.
 
 ![Recuperación GraphQL](evidencias/19_recuperacion_error_graphql.png)
 
-### Evidencia 20 – Estado de carga
+### 20. Estado de carga
 
 Indicador visual durante la obtención de información.
 
 ![Estado de carga](evidencias/20_estado_carga.png)
 
-### Evidencia 21 – Consumo de API REST
+### 21. Consumo de API REST
 
-Verificación de solicitudes REST mediante las herramientas de desarrollo del navegador.
+Solicitudes REST verificadas mediante las herramientas de desarrollo del navegador.
 
 ![Consumo REST](evidencias/21_consumo_api_rest.png)
 
-### Evidencia 22 – Consumo de API GraphQL
+### 22. Consumo de API GraphQL
 
-Verificación de la operación GraphQL enviada al servicio simulado.
+Visualización de la consulta GraphQL enviada desde la aplicación.
 
 ![Consumo GraphQL](evidencias/22_consumo_api_graphql.png)
 
-### Evidencia 23 – Respuesta de API GraphQL
+### 23. Respuesta de API GraphQL
 
-Visualización de la respuesta JSON con usuarios, préstamos y libros asociados.
+Respuesta estructurada con usuarios, préstamos y libros relacionados.
 
 ![Respuesta GraphQL](evidencias/23_respuesta_api_graphql.png)
 
-### Evidencia 24 – Pruebas unitarias y de integración
+### 24. Pruebas unitarias y de integración
 
-Resultado de las 54 suites y 421 pruebas aprobadas.
+Ejecución exitosa de las 421 pruebas mediante Jest.
 
-![Pruebas unitarias](evidencias/24_pruebas_unitarias.png)
+![Pruebas Jest](evidencias/24_pruebas_unitarias.png)
 
-### Evidencia 25 – Cobertura de código
+### 25. Cobertura de código
 
 Resultados generales de cobertura obtenidos mediante Jest.
 
-![Cobertura de código](evidencias/25_cobertura_codigo.png)
+![Cobertura](evidencias/25_cobertura_codigo.png)
 
-### Evidencia 26 – Reporte HTML de cobertura
+### 26. Reporte HTML de cobertura
 
-Reporte visual de cobertura general y por directorios.
+Visualización detallada de la cobertura por directorios.
 
 ![Reporte HTML](evidencias/26_reporte_html_cobertura.png)
 
-### Evidencia 27 – Pruebas E2E
+### 27. Pruebas End-to-End
 
-Resultado de las 111 pruebas de Cypress aprobadas.
+Ejecución exitosa de las 111 pruebas mediante Cypress.
 
 ![Pruebas E2E](evidencias/27_pruebas_e2e.png)
 
-### Evidencia 28 – Compilación de producción
+### 28. Compilación de producción
 
-Generación exitosa de los archivos de distribución mediante Vite.
+Generación exitosa de los archivos de producción mediante Vite.
 
-![Compilación de producción](evidencias/28_compilacion_produccion.png)
+![Build de producción](evidencias/28_compilacion_produccion.png)
 
-### Evidencia 29 – Validación de ESLint
+### 29. Validación ESLint
 
-Ejecución de la herramienta de análisis estático del código.
+Comprobación de la calidad del código sin errores reportados.
 
-![Validación ESLint](evidencias/29_validacion_eslint.png)
+![ESLint](evidencias/29_validacion_eslint.png)
 
-## 13. Repositorio y publicación
+## Buenas prácticas aplicadas
 
-### Repositorio GitHub
+Durante el desarrollo se consideraron las siguientes buenas prácticas:
 
-https://github.com/ValeriaAcevedoC/biblioteca-valeria-acevedo-PFY2202
+- Separación de responsabilidades.
+- Componentes reutilizables.
+- Hooks personalizados.
+- Organización modular del código.
+- Gestión centralizada del estado.
+- Consumo de servicios REST y GraphQL.
+- Manejo centralizado de errores.
+- Optimización de solicitudes.
+- Diseño responsive.
+- Pruebas automatizadas.
+- Validación estática del código.
+- Control de versiones mediante Git.
+- Documentación técnica.
+- Publicación de la aplicación.
 
-### Aplicación en GitHub Pages
+## Conclusión
 
-https://valeriaacevedoc.github.io/biblioteca-valeria-acevedo-PFY2202/
+El desarrollo de Lecturas para Todos permitió integrar los conocimientos adquiridos durante la asignatura Desarrollo Frontend II mediante la construcción de una aplicación web modular, responsive y orientada a la experiencia del usuario.
 
-## 14. Conclusión
+La implementación de servicios REST y GraphQL simulados, junto con Redux Toolkit, React Router y los mecanismos de optimización de consultas, permitió desarrollar una solución organizada y mantenible.
 
-El desarrollo de Lecturas para Todos permitió integrar los conocimientos adquiridos durante la asignatura Desarrollo Frontend II mediante una aplicación de biblioteca digital modular, funcional y adaptable a diferentes dispositivos.
+La incorporación de 421 pruebas unitarias y de integración, junto con 111 pruebas End-to-End, permitió validar diferentes funcionalidades y escenarios de error, alcanzando un total de 532 pruebas aprobadas y una cobertura global de líneas del 91,83 %.
 
-La integración de servicios REST y GraphQL, junto con Redux Toolkit y los hooks personalizados, permitió organizar la comunicación con los datos y separar las responsabilidades de los componentes.
-
-La implementación de estados de carga, manejo de errores y mecanismos de recuperación contribuyó a mejorar la experiencia del usuario y la estabilidad de la aplicación.
-
-Finalmente, la ejecución exitosa de 532 pruebas automatizadas, una cobertura de líneas del 91,83 % y la compilación de producción exitosa proporcionan evidencia objetiva de la calidad y funcionamiento de la solución desarrollada.
+Finalmente, la compilación de producción y la publicación mediante GitHub Pages permiten disponer de una versión accesible de la aplicación, complementada con documentación técnica y 29 evidencias de funcionamiento.
 
 ---
 
@@ -629,4 +687,4 @@ Finalmente, la ejecución exitosa de 532 pruebas automatizadas, una cobertura de
 
 Desarrollo Frontend II – PFY2202
 
-Duoc UC – 2026
+Evaluación Final Transversal – Duoc UC, 2026.
